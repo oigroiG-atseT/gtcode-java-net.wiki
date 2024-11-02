@@ -10,7 +10,7 @@ L'implementazione di base è `FTPSessionFactoryApache` la quale utilizza l'`FTPC
 L'interfaccia espone metodi per la creazione di sessioni utilizzando una configurazione fornita al momento della 
 creazione dell'istanza o all'invocazione del metodo `openSession()`. 
 
-#### Esempio
+##### Esempio
 ```java
     FTPSessionFactory factory = new FTPSessionFactoryApache(configuration);
 
