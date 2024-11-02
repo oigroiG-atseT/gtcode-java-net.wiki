@@ -14,7 +14,7 @@ Il metodo `asError()`, ed i relativi overload, indicano che la risposta deve rap
 # GenericResponse
 Rappresenta una risposta generica contenente uno stato (`status`) e un messaggio (`message`).
 
-#### Esempio
+**Esempio**
 ``` java
 @DeleteMapping("/deleteFile/{fileId}")
 public GenericResponse delete(@PathVariable("fileId") int id) {
@@ -32,7 +32,7 @@ public GenericResponse delete(@PathVariable("fileId") int id) {
 # SingleResponse
 Rappresenta una risposta contenente un elemento.
 
-#### Esempio
+**Esempio**
 ``` java
 @GetMapping("/getFileMetadata/{fileId}")
 public SingleResponse getMetadata(@PathVariable("fileId") int id) {
@@ -53,7 +53,7 @@ public SingleResponse getMetadata(@PathVariable("fileId") int id) {
 # ListResponse
 Rappresenta una risposta contenente una lista di elementi.
 
-#### Esempio
+**Esempio**
 ``` java
 @GetMapping("/getFileVersions/{fileId}")
 public ListResponse<String> getVersions(@PathVariable("fileId") int id) {
@@ -71,7 +71,7 @@ public ListResponse<String> getVersions(@PathVariable("fileId") int id) {
 # PaginatedResponse
 Rappresenta una risposta contenente una lista di elementi ottenuti da una richiesta paginata.
 
-#### Esempio
+**Esempio**
 ``` java
 @GetMapping("/getFilesByUserId/{userId}/{offset}/{limit}")
 public PaginatedResponse<FileRecord> getFilesByUserId(@PathVariable("userId") int id, @PathVariable int offset, @PathVariable int limit) {
