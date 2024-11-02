@@ -1,8 +1,8 @@
-> [!NOTE]
-> Questa è solo una documentazione introduttiva, per ulteriori informazioni consultare il javadoc.
-
 # Introduzione
 Il package `FTP` mette a disposizione classi per la comunicazione tramite il protocollo FTP.
+
+> [!NOTE]
+> Questa è solo una documentazione introduttiva, per ulteriori informazioni consultare il javadoc.
 
 # FTPSessionFactory
 Le classi che implementano questa interfaccia contengono metodi per la creazione di oggetti `FTPSession`.<br>
@@ -10,7 +10,7 @@ L'implementazione di base è `FTPSessionFactoryApache` la quale utilizza l'`FTPC
 L'interfaccia espone metodi per la creazione di sessioni utilizzando una configurazione fornita al momento della 
 creazione dell'istanza o all'invocazione del metodo `openSession()`. 
 
-##### Esempio
+**Esempio**
 ```java
     FTPSessionFactory factory = new FTPSessionFactoryApache(configuration);
 
@@ -45,7 +45,7 @@ Le classi che implementano questa interfaccia contengono metodi per interagire c
 ### Download
 Questo metodo permette di scaricare una data risorsa dal server associato alla sessione in uso.
 
-#### Esempio
+**Esempio**
 
 ```java
     @Cleanup var session = factory.openSession();
@@ -59,7 +59,7 @@ Questo metodo permette di scaricare una data risorsa dal server associato alla s
 ### Upload
 Questo metodo, e i relativi overload, permettono di caricare un file nel server FTP associato alla sessione in uso.
 
-#### Esempio
+**Esempio**
 ```java
     @Cleanup var session = factory.openSession();
 
@@ -72,7 +72,7 @@ Questo metodo, e i relativi overload, permettono di caricare un file nel server 
 ### Delete
 Questo metodo permette di eliminare una risorsa dal server associato alla sessione in uso.
 
-#### Esempio
+**Esempio**
 ```java
     @Cleanup var session = factory.openSession();
  
@@ -82,7 +82,7 @@ Questo metodo permette di eliminare una risorsa dal server associato alla sessio
 ### Execute
 Questo metodo permette di eseguire un comando nel file-system del server associato alla sessione in uso.
  
-#### Esempio
+**Esempio**
 ```java
     @Cleanup var session = factory.openSession();
 
@@ -95,7 +95,7 @@ Questo metodo permette di eseguire un comando nel file-system del server associa
 Rappresenta la risposta a un comando che non restituisce alcuna tipologia di dato; contiene lo stato (status) della richiesta,
 un eventuale messaggio (message), il codice di risposta dal server (replyCode) e l'eventuale eccezione riscontrata (exception).
 
-#### Esempio
+**Esempio**
 
 ```java
     @Cleanup var session = factory.openSession();
@@ -112,7 +112,7 @@ un eventuale messaggio (message), il codice di risposta dal server (replyCode) e
 Rappresenta la risposta a una richiesta di `downlaod`; oltre alle funzionalità di `FTPResponse` mette a disposizione 
 metodi per la consumazione dello stream relativo alla risorsa richiesta.
 
-#### Esempio
+**Esempio**
 
 ```java
     @Cleanup var session = factory.openSession();
@@ -136,7 +136,7 @@ metodi per la consumazione dello stream relativo alla risorsa richiesta.
 # FTPReplyCode
 Questa enum mappa tutti i codici di risposta previsti nel protocollo FTP e il loro relativo stato.
 
-#### Esempio
+**Esempio**
 
 ```java
     var reply = FTPReplyCode.valueOfCode(553);
