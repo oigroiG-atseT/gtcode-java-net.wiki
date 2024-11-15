@@ -17,6 +17,7 @@ Rappresenta una risposta generica contenente uno stato (`status`) e un messaggio
 **Esempio**
 ``` java
 @DeleteMapping("/deleteFile/{fileId}")
+@ResponseBody
 public GenericResponse delete(@PathVariable("fileId") int id) {
     var response = new GenericResponse();
     try {
@@ -35,6 +36,7 @@ Rappresenta una risposta contenente un elemento.
 **Esempio**
 ``` java
 @GetMapping("/getFileMetadata/{fileId}")
+@ResponseBody
 public SingleResponse getMetadata(@PathVariable("fileId") int id) {
     var response = new SingleResponse<Metadata>();
     try {
@@ -56,6 +58,7 @@ Rappresenta una risposta contenente una lista di elementi.
 **Esempio**
 ``` java
 @GetMapping("/getFileVersions/{fileId}")
+@ResponseBody
 public ListResponse<String> getVersions(@PathVariable("fileId") int id) {
     var response = new ListResponse<String>();
     try {
@@ -74,6 +77,7 @@ Rappresenta una risposta contenente una lista di elementi ottenuti da una richie
 **Esempio**
 ``` java
 @GetMapping("/getFilesByUserId/{userId}/{offset}/{limit}")
+@ResponseBody
 public PaginatedResponse<FileRecord> getFilesByUserId(@PathVariable("userId") int id, @PathVariable int offset, @PathVariable int limit) {
     var response = new ListResponse<FileRecord>();
     try {
